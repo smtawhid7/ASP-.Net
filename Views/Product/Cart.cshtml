@@ -1,0 +1,51 @@
+﻿
+@{
+    ViewBag.Title = "Cart";
+}
+
+<h2>Cart</h2>
+<table class=" table table-bordered">
+    <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Description</th>
+        <th class="text-center">
+            Quantity
+        </th>
+        <th>Unit Total</th>
+    </tr>
+    @{
+        decimal unitP = 0;
+        decimal totalP = 0;
+    }
+    @if (Model != null)
+    {
+        foreach (var item in Model)
+        {
+            unitP = item.Price * item.Stock;
+            totalP += unitP;
+            <tr>
+                <td>@item.Name</td>
+                <td>BDT @item.Price</td>
+                <td>@item.Description</td>
+                <td class="text-center">
+                    <a href="/product/decrease/@item.ProductId"><i class="bi bi-dash"></i></a>
+                    @item.Stock
+                    <a href="/product/increase/@item.ProductId"><i class="bi bi-plus"></i></a>
+                </td>
+                <td>BDT @unitP</td>
+            </tr>
+        }
+        <tr>
+            <th colspan="4" class="text-center">Grand Total</th>
+            <td>BDT @totalP</td>
+        </tr>
+    }
+    else
+    {
+        <tr>
+            <td colspan="4" class="text-center">No items in cart.</td>
+        </tr>
+    }
+    </table>
+
